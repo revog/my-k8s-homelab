@@ -86,7 +86,7 @@ immich:
     enabled: true
   persistence:
     library:
-      existingClaim: immich-library # Replace with NFS PVC (immich-library-nfs) after migration
+      existingClaim: immich-library-nfs
 
 machine-learning:
   enabled: true
@@ -124,13 +124,14 @@ machine-learning:
       type: persistentVolumeClaim
       size: 10Gi
       storageClass: longhorn-v2
+    library-nfs:
+      enabled: false
 
 persistence:
   tmp:
     type: emptyDir
     globalMounts:
       - path: /tmp
-  # Temp during migration - to be removed after
   library-nfs:
     enabled: true
     type: persistentVolumeClaim
@@ -139,11 +140,8 @@ persistence:
     accessMode: ReadWriteMany
     retain: true
     size: 100Gi
-    advancedMounts:
-      main:
-        main:
-          - path: /immich-library-nfs
-  # Temp during migration - to be removed after
+    globalMounts:
+      - path: /immich-library-nfs
 
 route:
   immich-server:
