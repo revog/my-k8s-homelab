@@ -8,7 +8,7 @@ controllers:
       holyarrs:
         image:
           repository: holyarrs/holyarrs
-          tag: 1.3.7@sha256:9a3a177bd42cd664515b604c12fac53b2174540282e41129324d7799a2293c33
+          tag: 1.3.9@sha256:b59504683a69b6df6a91ec4809faf663d48b1a2702a03f95572714c327ece220
         env:
           PUID: 1305
           PGID: 1305
