@@ -6,13 +6,14 @@ resources:
   - helmrelease.yaml
   - namespace.yaml
   - ocirepository.yaml
-  - pvc.yaml
+#  - pvc.yaml
   - secret.age.enc.yaml
 
 components:
   - ../../../components/gpu
   - ../../../components/nfs-permission
   - ../../../components/volsync/local-nfs
+  - ../../../components/zeroscaler
 
 configMapGenerator:
   - name: immich-values
