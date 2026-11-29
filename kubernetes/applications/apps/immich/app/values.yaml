@@ -93,8 +93,6 @@ machine-learning:
   controllers:
     main:
       strategy: Recreate
-      nodeSelector:
-        intel.feature.node.kubernetes.io/gpu: "true"
       containers:
         main:
           image:
@@ -116,6 +114,9 @@ machine-learning:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
             capabilities: { drop: ["ALL"] }
+      pod:
+        nodeSelector:
+          intel.feature.node.kubernetes.io/gpu: "true"
   persistence:
     cache:
       enabled: true
@@ -123,8 +124,6 @@ machine-learning:
       type: persistentVolumeClaim
       size: 10Gi
       storageClass: longhorn-v2
-    library-nfs:
-      enabled: false  # mount library only in immich server pod
 
 persistence:
   tmp:
