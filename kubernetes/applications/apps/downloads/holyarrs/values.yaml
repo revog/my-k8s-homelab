@@ -90,6 +90,10 @@ persistence:
     globalMounts:
       - path: /run/secrets/holyarrs-secret
         readOnly: true
+  holyarrs-tmp:
+    type: emptyDir
+    globalMounts:
+      - path: /tmp
   documentary:
     type: nfs
     server: "${STORAGE_IP:-0.0.0.0}"
