@@ -17,7 +17,6 @@ spec:
     name: homelab
   dependsOn:
     - name: gpu-driver
-    - name: volsync
   decryption:
     provider: sops
     secretRef:
