@@ -31,3 +31,4 @@ spec:
       # VOLSYNC_S3_SCHEDULE: "15 4 * * *"
       VOLSYNC_UID: "911"  # default id in LinuxServer-based images
       VOLSYNC_GID: "1001" # default id in LinuxServer-based images
+      ZEROSCALER_TARGET: *app
