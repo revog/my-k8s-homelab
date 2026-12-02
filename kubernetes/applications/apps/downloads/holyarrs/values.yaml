@@ -64,7 +64,7 @@ defaultPodOptions:
   securityContext:
     runAsNonRoot: true
     runAsUser: 1305
-    runAsGroup: 1305
+    runAsGroup: 1000 # media_rw
     fsGroup: 1305
     fsGroupChangePolicy: OnRootMismatch
     supplementalGroups:
