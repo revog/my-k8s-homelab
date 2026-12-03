@@ -14,6 +14,7 @@ defaultSettings:
   disableRevisionCounter: true
   nodeDownPodDeletionPolicy: delete-both-statefulset-and-deployment-pod
   replicaAutoBalance: "best-effort"   # Automatically redistributes replicas evenly across nodes when a broken node recovers
+  replicaReplenishmentWaitInterval: "900"
   replicaSoftAntiAffinity: true
   guaranteedInstanceManagerCPU: 10    # amount of allocated CPU on a node for instance manager (interpreted in %)
 

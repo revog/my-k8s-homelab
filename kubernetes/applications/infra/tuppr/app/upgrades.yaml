@@ -9,7 +9,10 @@ spec:
     # renovate: datasource=custom.talos-factory depName=siderolabs/talos
     version: v1.14.7
   policy:
+    drainTimeout: 15m   # Timeout specifically for cordoning/draining the node
     rebootMode: powercycle
+    timeout: 45m        # Overall per-node upgrade & health-check timeout
+    waitForVolumeDetach: true
   healthChecks:
     # VolSync: Block if a replication is currently synchronizing
     - apiVersion: volsync.backube/v1alpha1
