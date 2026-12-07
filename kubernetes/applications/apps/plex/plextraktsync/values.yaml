@@ -10,7 +10,7 @@ controllers:
       app:
         image:
           repository: ghcr.io/taxel/plextraktsync
-          tag: 0.35.23
+          tag: 0.35.24
         command: ["plextraktsync", "watch"]
         env:
           PLEXAPI_HEADER_IDENTIFIER: "plextraktsync"
