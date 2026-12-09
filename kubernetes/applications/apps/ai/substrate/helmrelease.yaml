@@ -3,12 +3,12 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: agent-substrate
+  name: substrate
 spec:
   interval: 1h
   chartRef:
     kind: OCIRepository
-    name: agent-substrate
+    name: substrate
   install:
     timeout: 10m
     replace: true
