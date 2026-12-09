@@ -7,6 +7,7 @@ ateApi:
     bootstrapOwners:
       - system:serviceaccount:app-ai-ate:ate-client
       - system:serviceaccount:app-ai:kagent-controller
+      - spiffe://cluster.local/ns/app-ai/sa/kagent-controller
 
 postgres:
   readWriteConnectionStringSecretRef:
