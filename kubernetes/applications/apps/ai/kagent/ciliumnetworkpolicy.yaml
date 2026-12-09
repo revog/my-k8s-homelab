@@ -27,6 +27,11 @@ spec:
     - fromEndpoints:
         - matchLabels:
             app.kubernetes.io/name: open-webui
+    # Allow Agent Substrate egress gateway (sandbox bootstrap & model/tool calls)
+    - fromEndpoints:
+        - matchLabels:
+            app: atenet-egress
+            io.kubernetes.pod.namespace: app-ai-ate
 
 ---
 apiVersion: "cilium.io/v2"
