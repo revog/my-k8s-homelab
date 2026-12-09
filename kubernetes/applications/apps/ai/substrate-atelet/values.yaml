@@ -1,1 +1,7 @@
 ---
+substrateReleaseName: substrate
+
+atelet:
+  extraArgs:
+    - --ateapi-address=k8s:///api.app-ai-ate.svc:443
+    - --ateapi-server-name=api.app-ai-ate.svc
