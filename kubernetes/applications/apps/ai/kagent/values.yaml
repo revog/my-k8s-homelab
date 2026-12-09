@@ -5,9 +5,9 @@ config:
       mode: trusted-proxy
       userIdClaim: email
   substrate:
-    apiEndpoint: dns:///agent-substrate-api.app-ai-ate.svc:443
-    routerUrl: https://agent-substrate-atenet-router.app-ai-ate.svc:443
-    actorJwtIssuer: https://agent-substrate-idp.app-ai-ate.svc
+    apiEndpoint: dns:///api.app-ai-ate.svc:443
+    routerUrl: https://atenet-router.app-ai-ate.svc:443
+    actorJwtIssuer: https://idp.app-ai-ate.svc
 
 controller:
   metrics:
