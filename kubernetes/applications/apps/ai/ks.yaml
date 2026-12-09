@@ -60,6 +60,26 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
+  name: &app kagent-modelconfigs
+  namespace: infra-flux
+spec:
+  path: ./kubernetes/applications/apps/ai/kagent/modelconfigs
+  targetNamespace: app-ai
+  interval: 15m
+  retryInterval: 1m
+  timeout: 30m
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: homelab
+  dependsOn:
+    - name: kagent
+
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
   name: &app substrate-crds
   namespace: infra-flux
 spec:

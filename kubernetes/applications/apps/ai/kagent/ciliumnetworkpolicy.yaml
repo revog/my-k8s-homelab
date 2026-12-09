@@ -33,14 +33,16 @@ apiVersion: "cilium.io/v2"
 kind: CiliumNetworkPolicy
 metadata:
   name: allow-from-kagent-to-postgres
+  namespace: infra-database
 spec:
   endpointSelector:
     matchLabels:
-      cnpg.io/cluster: postgres18-kagent
+      cnpg.io/cluster: postgres18-ai
   ingress:
     - fromEndpoints:
         - matchLabels:
             app.kubernetes.io/instance: kagent
+            io.kubernetes.pod.namespace: app-ai
       toPorts:
         - ports:
             - port: "5432"
@@ -51,7 +53,6 @@ apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
   name: allow-from-kagent-to-substrate
-  namespace: app-ai
 spec:
   endpointSelector:
     matchLabels:

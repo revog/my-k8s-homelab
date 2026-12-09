@@ -1,0 +1,16 @@
+---
+apiVersion: api.kagent.dev/v1alpha3
+kind: Agent
+metadata:
+  name: homelab-assistant
+spec:
+  harnessRef:
+    name: kagent-default
+  template:
+    inline:
+      description: Homelab AI assistant running inside an Agent Substrate gVisor sandbox
+      modelConfig:
+        name: hermes-3-8b
+      systemPrompt: |
+        You are a helpful Kubernetes homelab assistant running in an isolated gVisor sandbox.
+        Keep answers concise, clear, and practical.

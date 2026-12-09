@@ -19,8 +19,13 @@ route:
     - name: private
       namespace: infra-tailscale
 
-ollamaUrls:
-  - "http://xyz.app-ai.svc.cluster.local:11434" # <TBD> url to model
+openaiBaseApiUrls:
+  - http://kubeai.app-ai.svc.cluster.local:80/openai/v1
+  - http://kagent-controller.app-ai.svc.cluster.local:8083/openai/v1
+
+extraEnvVars:
+  - name: OPENAI_API_KEYS
+    value: "not-needed;not-needed"
 
 persistence:
   enabled: true
