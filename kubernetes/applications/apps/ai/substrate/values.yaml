@@ -19,3 +19,7 @@ postgres:
   readWriteRole: substrate_readwrite
   ownerRole: substrate_owner
   schema: substrate
+
+preview:
+  - GoldenEgressPolicy
+  - PerTemplateSnapshotLocation
