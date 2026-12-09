@@ -5,7 +5,7 @@ atelet:
 ateApi:
   authorization:
     bootstrapOwners:
-      - system:serviceaccount:app-ai-ate:agent-substrate-ate-client
+      - system:serviceaccount:app-ai-ate:ate-client
       - system:serviceaccount:app-ai:kagent-controller
 
 postgres:
