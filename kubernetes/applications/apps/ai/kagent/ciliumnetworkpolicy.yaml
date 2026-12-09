@@ -45,3 +45,22 @@ spec:
         - ports:
             - port: "5432"
               protocol: TCP
+
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-from-kagent-to-substrate
+  namespace: app-ai
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/part-of: kagent
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: app-ai-ate
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
