@@ -1,14 +1,12 @@
 ---
-# Hermes 3 on Intel Xe3
-apiVersion: kubeai.org/v1
-kind: Model
+apiVersion: api.kagent.dev/v1alpha3
+kind: ModelConfig
 metadata:
   name: hermes-3-8b
 spec:
-  features:
-    - TextGeneration
-  engine: VLLM
-  resourceProfile: intel-gpu-xe3:1              # Uses the Intel profile defined in values.yaml
-  url: "hf://NousResearch/Hermes-3-Llama-3-8B"  # Pulls directly from Hugging Face
-  minReplicas: 0                                # Scales down to 0 when idle to save power/VRAM
-  maxReplicas: 1                                # Starts with 1 replica for testing as requested
+  provider: OpenAI
+  model: hermes-3-8b
+  apiKeySecret: kubeai-api-key
+  apiKeySecretKey: OPENAI_API_KEY
+  openAI:
+    baseUrl: http://kubeai.app-ai.svc.cluster.local/openai/v1
