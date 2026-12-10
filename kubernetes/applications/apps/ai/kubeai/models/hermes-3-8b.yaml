@@ -14,6 +14,6 @@ spec:
     HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"          # Disables Hugging Face implicit token usage for public models
     LD_LIBRARY_PATH: "/opt/intel/oneapi/2025.3/lib:/opt/intel/oneapi/ccl/latest/lib:/opt/intel/oneapi/compiler/latest/lib:/opt/intel/oneapi/mkl/latest/lib:/opt/intel/oneapi/tbb/latest/lib:/opt/intel/oneapi/dnnl/latest/lib:/opt/intel/oneapi/umf/latest/lib:/opt/intel/oneapi/pti/latest/lib:/usr/local/lib"
   resourceProfile: intel-gpu-xe3:1              # Uses the Intel profile defined in values.yaml
-  url: "hf://NousResearch/Hermes-3-Llama-3-8B"  # Pulls directly from Hugging Face
+  url: hf://NousResearch/Hermes-3-Llama-3.1-8B  # Pulls directly from Hugging Face
   minReplicas: 0                                # Scales down to 0 when idle to save power/VRAM
   maxReplicas: 1                                # Starts with 1 replica for testing as requested
