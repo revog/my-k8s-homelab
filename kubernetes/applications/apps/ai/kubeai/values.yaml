@@ -39,13 +39,6 @@ resourceProfiles:
       limits:
         cpu: 1
         memory: 16Gi
-    env:
-      - name: ONEAPI_DEVICE_SELECTOR
-        value: "level_zero:0"   # Maps local Intel GPU
-      - name: DEVICE
-        value: "xpu"            # Enforces Intel SYCL backend
-      - name: LD_LIBRARY_PATH
-        value: "/opt/intel/oneapi/2025.3/lib:/opt/intel/oneapi/ccl/latest/lib:/opt/intel/oneapi/compiler/latest/lib:/opt/intel/oneapi/mkl/latest/lib:/opt/intel/oneapi/tbb/latest/lib:/opt/intel/oneapi/dnnl/latest/lib:/opt/intel/oneapi/umf/latest/lib:/opt/intel/oneapi/pti/latest/lib:/usr/local/lib"
 
 proxy:
   logging:
