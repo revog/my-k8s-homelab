@@ -1,0 +1,23 @@
+apiVersion: kubeai.org/v1
+kind: Model
+metadata:
+  name: qwen3-8b-int4
+spec:
+  engine: VLLM
+  features:
+    - TextGeneration
+  args:
+    - --max-model-len=8192
+    - --gpu-memory-utilization=0.70
+    - --enforce-eager
+  env:
+    ONEAPI_DEVICE_SELECTOR: "level_zero:0"          # Maps local Intel GPU
+    DEVICE: "xpu"                                   # Enforces Intel SYCL backend
+    HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"              # Disables Hugging Face implicit token usage for public models
+    LD_LIBRARY_PATH: "/opt/intel/oneapi/2025.3/lib:/opt/intel/oneapi/ccl/latest/lib:/opt/intel/oneapi/compiler/latest/lib:/opt/intel/oneapi/mkl/latest/lib:/opt/intel/oneapi/tbb/latest/lib:/opt/intel/oneapi/dnnl/latest/lib:/opt/intel/oneapi/umf/latest/lib:/opt/intel/oneapi/pti/latest/lib:/usr/local/lib"
+  resourceProfile: intel-gpu-xe3:1
+  minReplicas: 0                                    # Scales down to 0 when idle to save power/VRAM
+  maxReplicas: 1                                    # Starts with 1 replica for testing as requested
+  scaleDownDelaySeconds: 30
+  targetRequests: 100
+  url: hf://Intel/Qwen3-8B-int4-AutoRound
