@@ -1,7 +1,7 @@
 apiVersion: "cilium.io/v2"
 kind: CiliumNetworkPolicy
 metadata:
-  name: allow-from-kagent-to-kubeai
+  name: allow-from-ai-tools-to-kubeai
 spec:
   # Protect KubeAI proxy and running vLLM model pods
   endpointSelector:
@@ -18,3 +18,12 @@ spec:
     - fromEndpoints:
         - matchLabels:
             app.kubernetes.io/instance: kagent
+    # Allow Open WebUI to call KubeAI models
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: open-webui
+    # Allow Agent Substrate egress gateway (sandboxed kagent agents calling KubeAI)
+    - fromEndpoints:
+        - matchLabels:
+            app: atenet-egress
+            io.kubernetes.pod.namespace: app-ai-ate
