@@ -68,3 +68,16 @@ spec:
           - kind: Secret
             name: internal-wildcard-tls
             namespace: infra-certmanager
+    - name: https-auth
+      protocol: HTTPS
+      port: 443
+      hostname: "auth.${CLUSTER_DOMAIN}"
+      allowedRoutes:
+        namespaces:
+          from: All
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            name: public-wildcard-tls
+            namespace: infra-certmanager

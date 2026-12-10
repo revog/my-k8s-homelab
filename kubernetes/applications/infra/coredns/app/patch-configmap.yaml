@@ -31,6 +31,26 @@ data:
         reload
         loadbalance
     }
+    auth.${CLUSTER_DOMAIN}:53 {
+        errors
+        cache 30
+
+        # The auth subdomain will be rewritten by CNAME to the Gateway Service
+        rewrite name exact auth.${CLUSTER_DOMAIN} cilium-gateway-internal.infra-gateway.svc.cluster.local
+
+        kubernetes cluster.local in-addr.arpa ip6.arpa {
+            pods insecure
+            fallthrough in-addr.arpa ip6.arpa
+        }
+
+        template IN AAAA {
+            match "^auth[.]${CLUSTER_DOMAIN}[.]?$"
+            rcode NXDOMAIN
+        }
+
+        forward . /etc/resolv.conf
+        reload
+    }
     private.${CLUSTER_DOMAIN}:53 {
         errors
         cache 30

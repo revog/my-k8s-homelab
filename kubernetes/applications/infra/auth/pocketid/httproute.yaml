@@ -8,6 +8,8 @@ spec:
   parentRefs:
     - name: public
       namespace: infra-gateway
+    - name: internal
+      namespace: infra-gateway
   hostnames:
     - 'auth.${CLUSTER_DOMAIN}'
   rules:
