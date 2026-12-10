@@ -6,6 +6,13 @@ atelet:
     - --ateapi-address=k8s:///api.app-ai-ate.svc:443
     - --ateapi-server-name=api.app-ai-ate.svc
 
+objectStore:
+  backend: s3
+  endpoint: http://rustfs.app-ai-ate.svc:9000
+  region: us-east-1
+  pathStyle: true
+  credentialsSecret: substrate-rustfs-credentials
+
 preview:
   - GoldenEgressPolicy
   - PerTemplateSnapshotLocation

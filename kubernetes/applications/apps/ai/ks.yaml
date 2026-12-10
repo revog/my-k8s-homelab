@@ -138,8 +138,7 @@ spec:
     kind: GitRepository
     name: homelab
   dependsOn:
-    - name: substrate-crds
-    - name: substrate-podcert
+    - name: substrate-atelet
   decryption:
     provider: sops
     secretRef:
@@ -166,6 +165,10 @@ spec:
   dependsOn:
     - name: substrate-crds
     - name: substrate-podcert
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
 
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
 ---
