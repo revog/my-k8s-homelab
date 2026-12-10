@@ -2,10 +2,10 @@
 apiVersion: api.kagent.dev/v1alpha3
 kind: ModelConfig
 metadata:
-  name: qwen3-4b-int4
+  name: qwen3-4b-awq
 spec:
   provider: OpenAI
-  model: qwen3-4b-int4
+  model: qwen3-4b-awq
   apiKeySecret: kubeai-api-key
   apiKeySecretKey: OPENAI_API_KEY
   openAI:

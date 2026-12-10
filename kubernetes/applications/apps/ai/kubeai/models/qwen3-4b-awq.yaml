@@ -1,7 +1,7 @@
 apiVersion: kubeai.org/v1
 kind: Model
 metadata:
-  name: qwen3-4b-int4
+  name: qwen3-4b-awq
 spec:
   engine: VLLM
   features:
@@ -20,4 +20,4 @@ spec:
   maxReplicas: 1                                    # Starts with 1 replica for testing as requested
   scaleDownDelaySeconds: 30
   targetRequests: 100
-  url: hf://Intel/Qwen3-4B-int4-AutoRound
+  url: hf://Qwen/Qwen3-4B-AWQ
