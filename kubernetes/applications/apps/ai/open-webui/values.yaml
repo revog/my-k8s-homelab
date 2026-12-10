@@ -50,7 +50,7 @@ sso:
   oidc:
     enabled: true
     providerName: "Pocket ID"
-    providerUrl: "https://auth.${CLUSTER_DOMAIN}"
+    providerUrl: "https://auth.${CLUSTER_DOMAIN}/.well-known/openid-configuration"
     scopes: "openid email profile groups"
     clientExistingSecret: "openwebui-oidc-secret"
     clientIdExistingSecretKey: "client-id"
