@@ -6,7 +6,8 @@ config:
 
 modelServers:
   VLLM:
-    image: intel/vllm:0.21.0-xpu # Use official Intel XPU image
+    images:
+      intel-gpu: intel/vllm:0.21.0-xpu  # Use official Intel XPU image
 
 metrics:
   prometheusOperator:
@@ -36,7 +37,7 @@ resourceProfiles:
         memory: 2Gi
       limits:
         cpu: 1
-        memory: 10Gi
+        memory: 16Gi
     env:
       - name: ONEAPI_DEVICE_SELECTOR
         value: "level_zero:0"   # Maps local Intel GPU
