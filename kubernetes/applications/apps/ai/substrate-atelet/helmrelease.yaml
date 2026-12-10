@@ -20,11 +20,3 @@ spec:
     - kind: ConfigMap
       name: substrate-atelet-values
       valuesKey: values.yaml
-    - kind: Secret
-      name: substrate-rustfs-credentials
-      valuesKey: AWS_ACCESS_KEY_ID
-      targetPath: rustfs.accessKey
-    - kind: Secret
-      name: substrate-rustfs-credentials
-      valuesKey: AWS_SECRET_ACCESS_KEY
-      targetPath: rustfs.secretKey
