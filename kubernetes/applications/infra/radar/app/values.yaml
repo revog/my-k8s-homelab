@@ -62,6 +62,15 @@ rbac:
       resources: ["*"]
       verbs: ["patch"]
 
+substrate:
+  api:
+    enabled: true
+    endpoint: dns:///api.app-ai-ate.svc:443
+    serverName: api.app-ai-ate.svc.cluster.local
+    caConfigMap: substrate-podcert-trust
+    atespaces:
+      - app-ai
+
 timeline:
   storage: postgres
   retention: 168h
