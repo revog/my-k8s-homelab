@@ -26,6 +26,8 @@ openaiBaseApiUrls:
 extraEnvVars:
   - name: OPENAI_API_KEYS
     value: "not-needed;not-needed"
+  - name: ENABLE_PERSISTENT_CONFIG
+    value: "false"
 
 persistence:
   enabled: true
