@@ -38,7 +38,7 @@ resourceProfiles:
         memory: 2Gi
       limits:
         cpu: 1
-        memory: 16Gi
+        memory: 24Gi
 
 proxy:
   logging:
