@@ -28,6 +28,14 @@ extraEnvVars:
     value: "not-needed;not-needed"
   - name: ENABLE_PERSISTENT_CONFIG
     value: "false"
+  - name: ENABLE_LOGIN_FORM # Hiding login form - use ?form=true URL bypass as an emergency fallback
+    value: "false"
+  - name: OAUTH_ROLES_CLAIM
+    value: "groups"
+  - name: OAUTH_ADMIN_ROLES
+    value: "app-ai-admin"
+  - name: OAUTH_ALLOWED_ROLES
+    value: "app-ai-admin,app-ai-user"
 
 persistence:
   enabled: true
