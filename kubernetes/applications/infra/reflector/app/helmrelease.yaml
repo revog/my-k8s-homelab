@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: reflector
+spec:
+  interval: 30m
+  chart:
+    spec:
+      chart: reflector
+      version: "v10.0.81"
+      sourceRef:
+        kind: HelmRepository
+        name: reflector
+        namespace: infra-reflector
+  valuesFrom:
+    - kind: ConfigMap
+      name: reflector-values
+      valuesKey: values.yaml

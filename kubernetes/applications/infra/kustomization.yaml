@@ -26,6 +26,7 @@ resources:
   - omni/ks.yaml
   - radar/ks.yaml
   - reloader/ks.yaml
+  - reflector/ks.yaml
   - storage/ks.yaml
   - tailscale/ks.yaml
   - tuppr/ks.yaml
