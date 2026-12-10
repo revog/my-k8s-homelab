@@ -65,9 +65,8 @@ rbac:
 substrate:
   api:
     enabled: true
-    endpoint: dns:///api.app-ai-ate.svc:443
+    endpoint: api.app-ai-ate.svc:443
     serverName: api.app-ai-ate.svc.cluster.local
-    caConfigMap: substrate-podcert-trust
     atespaces:
       - app-ai
 
