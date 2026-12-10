@@ -20,6 +20,7 @@ spec:
     DEVICE: "xpu"                               # Enforces Intel SYCL backend
     HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"          # Disables Hugging Face implicit token usage for public models
     LD_LIBRARY_PATH: "/opt/intel/oneapi/2025.3/lib:/opt/intel/oneapi/ccl/latest/lib:/opt/intel/oneapi/compiler/latest/lib:/opt/intel/oneapi/mkl/latest/lib:/opt/intel/oneapi/tbb/latest/lib:/opt/intel/oneapi/dnnl/latest/lib:/opt/intel/oneapi/umf/latest/lib:/opt/intel/oneapi/pti/latest/lib:/usr/local/lib"
+    VLLM_ATTENTION_BACKEND: "TORCH_SDPA"        # Uses Torch SDPA for attention, which is optimized for Intel GPUs
   resourceProfile: intel-gpu-xe3:1              # Uses the Intel profile defined in values.yaml
   url: hf://Intel/Qwen3.5-4B-int4-AutoRound     # Pulls Intel's XPU-optimized Safetensors model from Hugging Face
   minReplicas: 0                                # Scales down to 0 when idle to save power/VRAM
