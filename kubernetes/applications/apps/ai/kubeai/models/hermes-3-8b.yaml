@@ -8,13 +8,19 @@ spec:
   features:
     - TextGeneration
   engine: VLLM
+  args:
+    - --trust-remote-code                           # Required by Intel/Qwen3.5-4B-int4-AutoRound model card
+    - --dtype=bfloat16                              # Recommended compute dtype for Intel XPU & AutoRound
+    - --max-model-len=16384                         # Limits KV cache (saves shared memory on iGPU)
+    - --gpu-memory-utilization=0.75                 # Leaves enough shared memory buffer for the host OS/drivers
+    - --enforce-eager                               # Prevents XPU graph-capture issues on newer Intel GPUs
+    - --attention-config={"backend":"TORCH_SDPA"}   # Uses Torch SDPA for attention, which is optimized for Intel GPUs
   env:
-    ONEAPI_DEVICE_SELECTOR: "level_zero:0"      # Maps local Intel GPU
-    DEVICE: "xpu"                               # Enforces Intel SYCL backend
-    HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"          # Disables Hugging Face implicit token usage for public models
+    ONEAPI_DEVICE_SELECTOR: "level_zero:0"          # Maps local Intel GPU
+    DEVICE: "xpu"                                   # Enforces Intel SYCL backend
+    HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"              # Disables Hugging Face implicit token usage for public models
     LD_LIBRARY_PATH: "/opt/intel/oneapi/2025.3/lib:/opt/intel/oneapi/ccl/latest/lib:/opt/intel/oneapi/compiler/latest/lib:/opt/intel/oneapi/mkl/latest/lib:/opt/intel/oneapi/tbb/latest/lib:/opt/intel/oneapi/dnnl/latest/lib:/opt/intel/oneapi/umf/latest/lib:/opt/intel/oneapi/pti/latest/lib:/usr/local/lib"
-    VLLM_ATTENTION_BACKEND: "TORCH_SDPA"        # Uses Torch SDPA for attention, which is optimized for Intel GPUs
-  resourceProfile: intel-gpu-xe3:1              # Uses the Intel profile defined in values.yaml
-  url: hf://NousResearch/Hermes-3-Llama-3.1-8B  # Pulls directly from Hugging Face
-  minReplicas: 0                                # Scales down to 0 when idle to save power/VRAM
-  maxReplicas: 1                                # Starts with 1 replica for testing as requested
+  resourceProfile: intel-gpu-xe3:1                  # Uses the Intel profile defined in values.yaml
+  url: hf://NousResearch/Hermes-3-Llama-3.1-8B      # Pulls directly from Hugging Face
+  minReplicas: 0                                    # Scales down to 0 when idle to save power/VRAM
+  maxReplicas: 1                                    # Starts with 1 replica for testing as requested
