@@ -12,7 +12,7 @@ spec:
     - --trust-remote-code                           # Required by Intel/Qwen3.5-4B-int4-AutoRound model card
     - --dtype=bfloat16                              # Recommended compute dtype for Intel XPU & AutoRound
     - --max-model-len=16384                         # Limits KV cache (saves shared memory on iGPU)
-    - --gpu-memory-utilization=0.75                 # Leaves enough shared memory buffer for the host OS/drivers
+    - --gpu-memory-utilization=0.5                  # Leaves enough shared memory buffer for the host OS/drivers
     - --enforce-eager                               # Prevents XPU graph-capture issues on newer Intel GPUs
     - --attention-config={"backend":"TORCH_SDPA"}   # Uses Torch SDPA for attention, which is optimized for Intel GPUs
   env:
