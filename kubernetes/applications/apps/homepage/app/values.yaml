@@ -7,7 +7,7 @@ controllers:
       app:
         image:
           repository: ghcr.io/gethomepage/homepage
-          tag: v2.9.1
+          tag: v2.10.0
         env:
           PUID: 1000
           GUID: 1000
