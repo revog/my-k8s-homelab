@@ -11,6 +11,7 @@ controllers:
           tag: 2026.12.2@sha256:5eeac1a1a11e751d20d436400ecd34d7fd50f5e63db244129ae8501171276aa4
         env:
           TZ: ${CLUSTER_TIMEZONE}
+          VIRTUAL_ENV: /config/.venv
         # envFrom:
         #   - secretRef:
         #       name: home-assistant-secret
