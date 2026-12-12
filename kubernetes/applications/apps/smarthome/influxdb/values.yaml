@@ -11,7 +11,7 @@ controllers:
           tag: 3.12.3-enterprise
         env:
           INFLUXDB3_CLUSTER_ID: "cluster0"
-          INFLUXDB3_NODE_ID: "node1"
+          INFLUXDB3_NODE_ID: "node0"
           INFLUXDB3_OBJECT_STORE: "file"
           INFLUXDB3_DATA_DIR: "/var/lib/influxdb3/data"
           INFLUXDB3_PLUGIN_DIR: "/var/lib/influxdb3/plugins"
