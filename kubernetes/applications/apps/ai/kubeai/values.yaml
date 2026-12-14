@@ -5,6 +5,9 @@ config:
     routerUrl: https://atenet-router.app-ai-ate.svc:443
 
 modelServers:
+  ollama:
+    images:
+      intel-gpu: ollama/ollama:0.40.22
   VLLM:
     images:
       intel-gpu: intel/vllm:0.21.0-xpu  # Use official Intel XPU image
