@@ -1,3 +1,8 @@
+# cacheProfiles:
+#   ollama-cache:
+#     sharedFilesystem:
+#       storageClassName: longhorn-v2
+
 config:
   substrate:
     actorJwtIssuer: https://idp.app-ai-ate.svc
