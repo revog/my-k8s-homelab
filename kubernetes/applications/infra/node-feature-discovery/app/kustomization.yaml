@@ -17,8 +17,8 @@ configMapGenerator:
     options:
       disableNameSuffixHash: true
     literals:
-      - physical-ram.sh=|
-          #!/bin/sh
-          MEM_KB=$(awk '/^MemTotal:/ {print $2}' /proc/meminfo)
-          MEM_GB=$(( (MEM_KB + 524288) / 1048576 ))
-          echo "node.kubernetes.io/physical-memory.gb=${MEM_GB}"
+      - |-
+        physical-ram.sh=#!/bin/sh
+        MEM_KB=$(awk '/^MemTotal:/ {print $2}' /proc/meminfo)
+        MEM_GB=$(( (MEM_KB + 524288) / 1048576 ))
+        echo "node.kubernetes.io/physical-memory.gb=${MEM_GB}"
