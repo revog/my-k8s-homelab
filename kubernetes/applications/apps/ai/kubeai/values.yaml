@@ -5,7 +5,7 @@ config:
     routerUrl: https://atenet-router.app-ai-ate.svc:443
 
 modelServers:
-  ollama:
+  Ollama:
     images:
       intel-gpu: ollama/ollama:0.40.22
   VLLM:
@@ -17,7 +17,7 @@ metrics:
     vLLMPodMonitor:
       enabled: true
 
-modelServerPods:  # This injects the Intel DRA driver allocations into all vLLM Pods
+modelServerPods:  # This injects the Intel DRA driver allocations into all model server pods
   jsonPatches:
     - op: add
       path: /spec/resourceClaims
@@ -35,13 +35,15 @@ open-webui:
 resourceProfiles:
   intel-gpu-xe3:
     imageName: intel-gpu
+    nodeSelector:
+      node.kubernetes.io/physical-memory.gb: "24"
     resources:
       requests:
         cpu: 1
         memory: 2Gi
       limits:
-        cpu: 1
-        memory: 24Gi
+        cpu: 4
+        memory: 8Gi
 
 proxy:
   logging:
