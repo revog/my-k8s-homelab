@@ -13,3 +13,12 @@ configMapGenerator:
       - values.yaml=./values.yaml
     options:
       disableNameSuffixHash: true
+  - name: nfd-custom-hooks
+    options:
+      disableNameSuffixHash: true
+    literals:
+      - physical-ram.sh=|
+          #!/bin/sh
+          MEM_KB=$(awk '/^MemTotal:/ {print $2}' /proc/meminfo)
+          MEM_GB=$(( (MEM_KB + 524288) / 1048576 ))
+          echo "kubernetes.io/physical-memory.gb=${MEM_GB}"
