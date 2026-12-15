@@ -35,6 +35,7 @@
         "ghcr.io/renovatebot/renovate",
         "ghcr.io/coder/code-server",
         "/prometheus-blackbox-exporter/",
+        "/prometheus-operator-crds/",
       ],
       automerge: true,
       automergeType: "pr",
