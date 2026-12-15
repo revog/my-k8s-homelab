@@ -1,1 +1,15 @@
+master:
+  extraLabelNs:
+    - node.kubernetes.io
 
+worker:
+  extraVolumeMounts:
+    - name: nfd-custom-hooks
+      mountPath: /etc/kubernetes/node-feature-discovery/source.d/physical-ram.sh
+      subPath: physical-ram.sh
+      readOnly: true
+  extraVolumes:
+    - name: nfd-custom-hooks
+      configMap:
+        name: nfd-custom-hooks
+        defaultMode: 0755
