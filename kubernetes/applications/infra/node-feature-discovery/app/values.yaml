@@ -1,18 +1,35 @@
 image:
-  tag: v0.20.1-full  # -full image required for /bin/sh and awk on Talos
+  tag: v0.20.1
 
 master:
-  extraLabelNs:
-    - node.kubernetes.io
+  config:
+    extraLabelNs:
+      - node.kubernetes.io
 
 worker:
-  extraVolumeMounts:
-    - name: nfd-custom-hooks
-      mountPath: /etc/kubernetes/node-feature-discovery/source.d/physical-ram.sh
-      subPath: physical-ram.sh
-      readOnly: true
-  extraVolumes:
-    - name: nfd-custom-hooks
-      configMap:
-        name: nfd-custom-hooks
-        defaultMode: 0755
+  initContainers:
+    - name: detect-physical-memory
+      image: alpine/kubectl:1.35.0
+      env:
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: spec.nodeName
+      command:
+        - /bin/sh
+        - -c
+        - |
+          MEM_KB=$(awk '/^MemTotal:/ {print $2}' /proc/meminfo)
+          MEM_GB=$(( ($${MEM_KB} + 524288) / 1048576 ))
+          cat <<EOF | kubectl apply -f -
+          apiVersion: nfd.k8s-sigs.io/v1alpha1
+          kind: NodeFeature
+          metadata:
+            name: custom-physical-memory-$${NODE_NAME}
+            namespace: node-feature-discovery
+            labels:
+              nfd.node.kubernetes.io/node-name: $${NODE_NAME}
+          spec:
+            labels:
+              node.kubernetes.io/physical-memory.gb: "$${MEM_GB}"
+          EOF
