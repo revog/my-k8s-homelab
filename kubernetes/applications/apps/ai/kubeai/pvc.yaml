@@ -4,7 +4,7 @@ metadata:
   name: llama-cpp-cache
 spec:
   accessModes:
-    - ReadWriteOnce
+    - ReadWriteMany
   storageClassName: longhorn-v2
   resources:
     requests:
