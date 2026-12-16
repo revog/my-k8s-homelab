@@ -13,7 +13,7 @@ spec:
   engine: LlamaCpp
   url: hf://unsloth/Qwen3.5-4B-GGUF:Q4_K_M
   resourceProfile: intel-gpu-xe3:1
-  cacheProfile: model-cache                                       # Mounts PVC at /llama-cache so weights persist across restarts
+  cacheProfile: llama-cache                                       # Mounts PVC at /llama-cache so weights persist across restarts
   minReplicas: 0
   maxReplicas: 1
   scaleDownDelaySeconds: 1200
