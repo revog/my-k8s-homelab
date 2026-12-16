@@ -1,7 +1,8 @@
-# cacheProfiles:
-#   ollama-cache:
-#     sharedFilesystem:
-#       storageClassName: longhorn-v2
+cacheProfiles:
+  model-cache:
+    sharedFilesystem:
+      storageClassName: longhorn-v2
+      size: 15Gi
 
 config:
   substrate:
