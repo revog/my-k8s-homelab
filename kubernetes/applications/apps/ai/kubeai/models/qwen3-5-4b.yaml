@@ -1,28 +1,7 @@
----
-# Qwen 3.5 4B (Q4_K_M) via Ollama on Intel Xe3
-apiVersion: kubeai.org/v1
-kind: Model
-metadata:
-  name: qwen3-5-4b                    # Name used by Open WebUI, kagent, and Frigate
-spec:
-  features:
-    - TextGeneration
-  engine: OLlama
-  url: ollama://qwen3.5:4b            # Native multimodal (text + vision) in Ollama's library
-  resourceProfile: intel-gpu-xe3:1    # Reuses your shared profile from values.yaml
-  minReplicas: 0                      # Scales down to 0 when idle
-  maxReplicas: 1
-  scaleDownDelaySeconds: 300          # Keeps warm for 5 mins
-  targetRequests: 4
-  env:
-    OLLAMA_IGPU_ENABLE: "1"           # Use integrated GPU instead of dropping it
-    OLLAMA_VULKAN: "1"                # Enables Intel Xe3 GPU acceleration via /dev/dri
-    OLLAMA_NUM_PARALLEL: "1"          # Avoid trashing memory controller
-    OLLAMA_KV_CACHE_TYPE: "q8_0"      # Quantizes KV cache to stay safely inside your 8Gi memory limit
-    OLLAMA_FLASH_ATTENTION: "1"       # Reduces memory spikes on long coding prompts & camera images
-    OLLAMA_CONTEXT_LENGTH: "16384"    # Matches your 16K context target without pre-allocating 12 GB
-
-# Qwen 3.5 4B (SYCL/oneAPI) via LlamaCpp on Intel Xe3
+## Qwen 3.5 4B (SYCL/oneAPI) via LlamaCpp on Intel Xe3
+# The SYCL LlamaCpp variant of Qwen 3.5 is the best fit for Intel Xe3 iGPU because it uses
+# Intel's native compute libraries inside a lightweight C++ runtime—giving you ~35x faster
+# image/prompt processing than Ollama Vulkan and using half the RAM of vLLM/AWQ.
 ---
 apiVersion: kubeai.org/v1
 kind: Model
@@ -32,22 +11,47 @@ spec:
   features:
     - TextGeneration
   engine: LlamaCpp
-  url: hf://unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf
+  url: hf://unsloth/Qwen3.5-4B-GGUF:Q4_K_M
   resourceProfile: intel-gpu-xe3:1
   minReplicas: 0
   maxReplicas: 1
-  scaleDownDelaySeconds: 300
+  scaleDownDelaySeconds: 1200
   targetRequests: 1
-  args:
-    - --n-gpu-layers=99
-    - --ctx-size=16384
-    - --parallel=1
-    - --flash-attn=on
-    - --cache-type-k=q8_0
-    - --cache-type-v=q8_0
   env:
-    ONEAPI_DEVICE_SELECTOR: "level_zero:0"
-    GGML_SYCL_ENABLE_ONEDNN: "1"
+    GGML_SYCL_ENABLE_ONEDNN: "1"                                  # Uses Intel oneDNN hardware acceleration for faster SYCL matrix operations
+    LLAMA_ARG_CHAT_TEMPLATE_KWARGS: '{"enable_thinking":false}'   # Disables hidden <think> reasoning loops so replies start immediately
+    LLAMA_ARG_CACHE_TYPE_K: q8_0                                  # Quantizes Key cache to 8-bit to cut VRAM usage in half
+    LLAMA_ARG_CACHE_TYPE_V: q8_0                                  # Quantizes Value cache to 8-bit to stay safely inside the 8Gi pod limit
+    LLAMA_ARG_CTX_SIZE: "16384"                                   # Sets maximum context window (prompt + reply) to 16,384 tokens
+    LLAMA_ARG_FLASH_ATTN: "on"                                    # Enables Flash Attention to reduce memory spikes on long prompts and images
+    LLAMA_ARG_N_GPU_LAYERS: "99"                                  # Offloads all 33 model layers onto the Intel Xe3 GPU
+    LLAMA_ARG_N_PARALLEL: "1"                                     # Processes 1 request at a time so it gets 100% of iGPU memory bandwidth
+    LLAMA_ARG_N_PREDICT: "2048"                                   # Caps max generated tokens per reply to prevent runaway 20-minute loops
+    ONEAPI_DEVICE_SELECTOR: level_zero:0                          # Targets the first Intel GPU via the Level Zero compute driver
+
+# ---
+# # Qwen 3.5 4B (Q4_K_M) via Ollama on Intel Xe3
+# apiVersion: kubeai.org/v1
+# kind: Model
+# metadata:
+#   name: qwen3-5-4b                    # Name used by Open WebUI, kagent, and Frigate
+# spec:
+#   features:
+#     - TextGeneration
+#   engine: OLlama
+#   url: ollama://qwen3.5:4b            # Native multimodal (text + vision) in Ollama's library
+#   resourceProfile: intel-gpu-xe3:1    # Reuses your shared profile from values.yaml
+#   minReplicas: 0                      # Scales down to 0 when idle
+#   maxReplicas: 1
+#   scaleDownDelaySeconds: 300          # Keeps warm for 5 mins
+#   targetRequests: 4
+#   env:
+#     OLLAMA_IGPU_ENABLE: "1"           # Use integrated GPU instead of dropping it
+#     OLLAMA_VULKAN: "1"                # Enables Intel Xe3 GPU acceleration via /dev/dri
+#     OLLAMA_NUM_PARALLEL: "1"          # Avoid trashing memory controller
+#     OLLAMA_KV_CACHE_TYPE: "q8_0"      # Quantizes KV cache to stay safely inside your 8Gi memory limit
+#     OLLAMA_FLASH_ATTENTION: "1"       # Reduces memory spikes on long coding prompts & camera images
+#     OLLAMA_CONTEXT_LENGTH: "16384"    # Matches your 16K context target without pre-allocating 12 GB
 
 # ---
 # # Qwen 3.5 4B (INT4 AutoRound) via vLLM on Intel Xe3
