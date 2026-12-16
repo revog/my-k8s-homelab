@@ -26,7 +26,6 @@ worker:
           kind: NodeFeature
           metadata:
             name: custom-physical-memory-$${NODE_NAME}
-            namespace: node-feature-discovery
             labels:
               nfd.node.kubernetes.io/node-name: $${NODE_NAME}
           spec:
