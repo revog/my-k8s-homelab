@@ -1,5 +1,5 @@
 cacheProfiles:
-  model-cache:
+  llama-cache:
     sharedFilesystem:
       storageClassName: longhorn-v2
       size: 15Gi
