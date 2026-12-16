@@ -8,6 +8,7 @@ resources:
   - helmrelease.yaml
   - namespace.yaml
   - ocirepository.yaml
+  - pvc.yaml
 
 components:
   - ../../../components/gpu
