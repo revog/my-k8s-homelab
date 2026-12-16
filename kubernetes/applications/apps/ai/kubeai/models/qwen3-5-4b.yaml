@@ -15,6 +15,7 @@ spec:
   scaleDownDelaySeconds: 300          # Keeps warm for 5 mins
   targetRequests: 4
   env:
+    OLLAMA_IGPU_ENABLE: "1"           # Use integrated GPU instead of dropping it
     OLLAMA_VULKAN: "1"                # Enables Intel Xe3 GPU acceleration via /dev/dri
     OLLAMA_NUM_PARALLEL: "4"          # Lets share the pod concurrently
     OLLAMA_KV_CACHE_TYPE: "q8_0"      # Quantizes KV cache to stay safely inside your 8Gi memory limit
