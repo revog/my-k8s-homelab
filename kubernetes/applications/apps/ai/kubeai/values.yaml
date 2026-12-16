@@ -10,6 +10,9 @@ config:
     routerUrl: https://atenet-router.app-ai-ate.svc:443
 
 modelServers:
+  LlamaCpp:
+    images:
+      intel-gpu: ghcr.io/ggml-org/llama.cpp:server-intel
   OLlama:
     images:
       intel-gpu: ollama/ollama:0.40.22

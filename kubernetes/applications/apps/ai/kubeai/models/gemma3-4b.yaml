@@ -1,0 +1,23 @@
+---
+# Gemma 3 4B via Ollama on Intel Xe3
+apiVersion: kubeai.org/v1
+kind: Model
+metadata:
+  name: gemma3-4b
+spec:
+  features:
+    - TextGeneration
+  engine: OLlama
+  url: ollama://gemma3:4b
+  resourceProfile: intel-gpu-xe3:1
+  minReplicas: 0
+  maxReplicas: 1
+  scaleDownDelaySeconds: 300
+  targetRequests: 1
+  env:
+    OLLAMA_IGPU_ENABLE: "1"
+    OLLAMA_VULKAN: "1"
+    OLLAMA_NUM_PARALLEL: "1"
+    OLLAMA_KV_CACHE_TYPE: "q8_0"
+    OLLAMA_FLASH_ATTENTION: "1"
+    OLLAMA_CONTEXT_LENGTH: "16384"
