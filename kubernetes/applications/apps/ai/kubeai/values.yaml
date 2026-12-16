@@ -45,17 +45,12 @@ modelServerPods:
                     values:
                       - "22"
     # Mount persistent PVC at /llama-cache - as not possible with chart's native parameter (cacheProfile is not supported with the LlamaCpp engine)
-    - op: add
-      path: /spec/volumes/-
+    - op: replace
+      path: /spec/volumes/0
       value:
         name: llama-cache
         persistentVolumeClaim:
           claimName: llama-cpp-cache
-    - op: add
-      path: /spec/containers/0/volumeMounts/-
-      value:
-        name: llama-cache
-        mountPath: /llama-cache
 
 open-webui:
   enabled: false
