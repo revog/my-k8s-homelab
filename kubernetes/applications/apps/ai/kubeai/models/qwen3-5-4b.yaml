@@ -7,7 +7,7 @@ metadata:
 spec:
   features:
     - TextGeneration
-  engine: Ollama
+  engine: OLlama
   url: ollama://qwen3.5:4b            # Native multimodal (text + vision) in Ollama's library
   resourceProfile: intel-gpu-xe3:1    # Reuses your shared profile from values.yaml
   minReplicas: 0                      # Scales down to 0 when idle
