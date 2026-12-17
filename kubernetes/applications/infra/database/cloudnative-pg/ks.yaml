@@ -104,6 +104,36 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
+  name: postgres18-kguardian
+  namespace: infra-flux
+spec:
+  dependsOn:
+    - name: cloudnative-pg
+      namespace: infra-flux
+  path: "./kubernetes/applications/infra/database/cloudnative-pg/postgres18-kguardian"
+  wait: true
+  interval: 15m
+  prune: false
+  targetNamespace: infra-database
+  sourceRef:
+    kind: GitRepository
+    name: homelab
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
+  postBuild:
+    substitute:
+      DB: postgres18-kguardian
+      BARMAN_SCHEDULE: "0 45 1 * * *" # 6-field (sec min hour day mon weekday)
+      BARMAN_RETENTION: "2d"
+
+
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/kustomization-kustomize-v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
   name: postgres18-radar
   namespace: infra-flux
 spec:
