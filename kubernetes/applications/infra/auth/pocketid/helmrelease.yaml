@@ -49,7 +49,7 @@ spec:
                 template:
                   spec:
                     containers:
-                      - name: pocketid
+                      - name: pocket-id
                         env:
                           - name: HA_ENABLED
                             value: "false"
