@@ -41,6 +41,9 @@ spec:
     topologyKey: kubernetes.io/hostname
     podAntiAffinityType: preferred
 
+  monitoring:
+    enablePodMonitor: true
+
   bootstrap:
     initdb:
       database: radar
