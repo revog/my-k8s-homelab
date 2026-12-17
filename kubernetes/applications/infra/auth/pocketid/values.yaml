@@ -1,52 +1,37 @@
-analyticsDisabled: true
+appUrl: https://auth.${CLUSTER_DOMAIN}
 
-config:
-  ui:
-    # -- Whether to enable default settings for the UI or allow customizations
-    useDefaults: true
-    settings:
-      email:
-        loginNotificationEnabled: false # send an email notification when a user logs in from a new devices
-        oneTimeAccessAsAdminEnabled: false # allow admins to send one-time access sign-in links to the user's email
-        apiKeyExpirationEnabled: false # Send an email to the user when their API key is about to expire
-        verificationEnabled: false # Send a verification email to users when they sign up or change their email address
-      smtp:
-        host: ""
-        port: ""
-        from: ""
-        user: ""
-        password: ""
-        tls: "none"
+env:
+  ANALYTICS_DISABLED: "true"
+  EMAIL_VERIFICATION: "required"
+  FILE_BACKEND: shared-filesystem
+  INTERNAL_APP_URL: "http://pocketid.infra-auth.svc.cluster.local:1411"
+  SMTP_ENABLED: "true"
+  SMTP_FROM: homelab@${CLUSTER_DOMAIN}
+  SMTP_HOST: smtprelay.infra-messaging.svc.cluster.local
+  SMTP_PORT: "2525"
+  TRUST_PROXY: "true"
+  TZ: "${CLUSTER_TIMEZONE}"
+  # Only include these for the FIRST v3 boot to migrate user preferences, then remove:
+  EMAIL_LOGIN_NOTIFICATION_ENABLED: "false"
+  EMAIL_API_KEY_EXPIRATION_ENABLED: "false"
 
-extraEnvFrom:
-  - secretRef:
-      name: pocketid-secrets
+existingSecret: pocketid-secrets
 
-host: auth.${CLUSTER_DOMAIN}
+fullnameOverride: "pocketid"
 
 ingress:
   enabled: false
 
-nameOverride: "pocketid"
-
 persistence:
-  data:
-    enabled: true
-    # dataSourceRef:
-    #   apiGroup: volsync.backube
-    #   kind: ReplicationDestination
-    #   name: pocketid-bootstrap
-    size: "1Gi"
-    storageClass: "longhorn-v2"
-    type: persistentVolumeClaim
+  storageClass: longhorn-v2
+  size: 1Gi
 
-pocketID:
-  image:
-    repository: ghcr.io/pocket-id/pocket-id
-    tag: "v2.19.3"
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+  runAsGroup: 65532
+  fsGroup: 65532
+  seccompProfile:
+    type: RuntimeDefault
 
-secret:
-  create: false
-  name: pocketid-secrets
-
-timeZone: ${CLUSTER_TIMEZONE}
+replicaCount: 1 # Must be 1 for SQLite
