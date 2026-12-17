@@ -5,16 +5,16 @@ kind: Kustomization
 
 resources:
   - helmrelease.yaml
-  - helmrepository.yaml
   - httproute.yaml
   - namespace.yaml
+  - ocirepository.yaml
   - secret.age.enc.yaml
 
 components:
   - ../../../components/volsync
 
 configMapGenerator:
-  - name: pocketid-values
+  - name: pocket-id-values
     files:
       - values.yaml
 
