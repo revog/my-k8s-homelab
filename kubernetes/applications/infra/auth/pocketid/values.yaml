@@ -5,7 +5,6 @@ env:
   EMAIL_VERIFICATION: "required"
   FILE_BACKEND: shared-filesystem
   INTERNAL_APP_URL: "http://pocketid.infra-auth.svc.cluster.local:1411"
-  HA_ENABLED: "false"
   SMTP_ENABLED: "true"
   SMTP_FROM: homelab@${CLUSTER_DOMAIN}
   SMTP_HOST: smtprelay.infra-messaging.svc.cluster.local
