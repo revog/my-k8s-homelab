@@ -25,7 +25,7 @@ spec:
   postBuild:
     substitute:
       APP: *app
-      VOLSYNC_CLAIM: pocketid-data-pocketid-0
+      VOLSYNC_CLAIM: pocketid
       VOLSYNC_CAPACITY: 1Gi
       VOLSYNC_SCHEDULE: "0 */4 * * *" # every 4 hour
       VOLSYNC_S3_SCHEDULE: "15 */4 * * *" # every 4 hour
