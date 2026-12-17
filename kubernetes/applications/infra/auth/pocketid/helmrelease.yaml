@@ -8,7 +8,7 @@ spec:
   interval: 30m
   chartRef:
     kind: OCIRepository
-    name: pocket-id
+    name: pocketid
   install:
     crds: CreateReplace
     remediation:
@@ -21,7 +21,7 @@ spec:
     disableSchemaValidation: true # Bypass new helm validation due to issue in Flux' helm-controller (https://github.com/helm/helm/issues/32480)
   valuesFrom:
     - kind: ConfigMap
-      name: pocket-id-values
+      name: pocketid-values
       valuesKey: values.yaml
   postRenderers:
     - kustomize:

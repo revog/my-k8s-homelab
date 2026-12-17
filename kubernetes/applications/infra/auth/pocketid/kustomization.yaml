@@ -14,7 +14,7 @@ components:
   - ../../../components/volsync
 
 configMapGenerator:
-  - name: pocket-id-values
+  - name: pocketid-values
     files:
       - values.yaml
 
