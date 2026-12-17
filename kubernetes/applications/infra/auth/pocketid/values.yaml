@@ -12,9 +12,6 @@ env:
   SMTP_PORT: "2525"
   TRUST_PROXY: "true"
   TZ: "${CLUSTER_TIMEZONE}"
-  # Only include these for the FIRST v3 boot to migrate user preferences, then remove:
-  EMAIL_LOGIN_NOTIFICATION_ENABLED: "false"
-  EMAIL_API_KEY_EXPIRATION_ENABLED: "false"
 
 existingSecret: pocketid-secrets
 
