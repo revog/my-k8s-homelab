@@ -20,3 +20,40 @@ configMapGenerator:
 
 generatorOptions:
   disableNameSuffixHash: true
+
+patches:
+  - target:
+      kind: HelmRelease
+      name: pocketid
+    patch: |
+      # Insert the PVC restore label at index 0 so it runs BEFORE VolSync's labelSelector patch
+      - op: add
+        path: /spec/postRenderers/0/kustomize/patches/0
+        value:
+          target:
+            kind: PersistentVolumeClaim
+            name: pocketid
+          patch: |
+            - op: add
+              path: /metadata/labels/volsync.backube~1restore
+              value: "true"
+      # Append the HA_ENABLED=false patch at the end of the patches list (official pocket-id@3.2.0 Helm chart explicitly blocks setting HA_ENABLED in env)
+      - op: add
+        path: /spec/postRenderers/0/kustomize/patches/-
+        value:
+          target:
+            kind: Deployment
+            name: pocketid
+          patch: |
+            apiVersion: apps/v1
+            kind: Deployment
+            metadata:
+              name: pocketid
+            spec:
+              template:
+                spec:
+                  containers:
+                    - name: pocket-id
+                      env:
+                        - name: HA_ENABLED
+                          value: "false"
