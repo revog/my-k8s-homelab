@@ -66,6 +66,7 @@ service:
   smtprelay:
     controller: main
     type: LoadBalancer
+    externalTrafficPolicy: Local # Crucial to preserve client source IPs
     annotations:
       external-dns.alpha.kubernetes.io/hostname: smtprelay.internal.${CLUSTER_DOMAIN}
       io.cilium/lb-ipam-ips: ${CLUSTER_LB_SMTPRELAY}
