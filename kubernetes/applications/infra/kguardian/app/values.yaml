@@ -20,8 +20,8 @@ database:
 
 frontend:
   allowedHosts:
-    - https://kguardian.internal.${CLUSTER_DOMAIN}
-    - https://kguardian.private.${CLUSTER_DOMAIN}
+    - kguardian.internal.${CLUSTER_DOMAIN}
+    - kguardian.private.${CLUSTER_DOMAIN}
   ingress:
     enabled: false
   service:
@@ -32,8 +32,8 @@ frontend:
   #   enabled: true
   #   httpRouteName: kguardian
   #   hostnames:
-  #     - https://kguardian.internal.${CLUSTER_DOMAIN}
-  #     - https://kguardian.private.${CLUSTER_DOMAIN}
+  #     - kguardian.internal.${CLUSTER_DOMAIN}
+  #     - kguardian.private.${CLUSTER_DOMAIN}
   #   parentRefs:
   #     - name: internal
   #       namespace: infra-gateway
