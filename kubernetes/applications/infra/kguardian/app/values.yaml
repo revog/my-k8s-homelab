@@ -2,11 +2,6 @@
 ai:
   enabled: false
 
-broker:
-  autoscaling:
-    enabled: true
-    maxReplicas: 3
-
 controller:
   excludedNamespaces:
     - infra-kguardian
