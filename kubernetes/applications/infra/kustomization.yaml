@@ -19,6 +19,7 @@ resources:
   - grafana/ks.yaml
   - headlamp/ks.yaml
   - internal-dns/ks.yaml
+  - kguardian/ks.yaml
   - messaging/ks.yaml
   - metrics-server/ks.yaml
   - monitoring/ks.yaml

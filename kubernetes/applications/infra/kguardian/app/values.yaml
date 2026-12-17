@@ -1,0 +1,72 @@
+---
+ai:
+  enabled: false
+
+broker:
+  autoscaling:
+    enabled: true
+    maxReplicas: 3
+
+controller:
+  excludedNamespaces:
+    - infra-kguardian
+    # - kube-system
+
+database:
+  enabled: false
+  databaseName: kguardian
+  user: kguardian
+  existingSecret: kguardian-postgres-readwrite
+  passwordSecretKey: password
+  external:
+    host: postgres18-kguardian-rw.infra-database.svc.cluster.local
+    port: 5432
+    sslMode: require
+
+frontend:
+  allowedHosts:
+    - https://kguardian.internal.${CLUSTER_DOMAIN}
+    - https://kguardian.private.${CLUSTER_DOMAIN}
+  ingress:
+    enabled: false
+  service:
+    name: "kguardian-frontend"
+    port: 5173
+    type: "ClusterIP"
+  # sso:
+  #   enabled: true
+  #   httpRouteName: kguardian
+  #   hostnames:
+  #     - https://kguardian.internal.${CLUSTER_DOMAIN}
+  #     - https://kguardian.private.${CLUSTER_DOMAIN}
+  #   parentRefs:
+  #     - name: internal
+  #       namespace: infra-gateway
+  #     - name: private
+  #       namespace: infra-tailscale
+  #   oauth2Proxy:
+  #     name: "oauth2-proxy"
+  #     namespace: "infra-auth"
+  #     port: 80
+
+nodeCatalog:
+  enabled: false            # Saves 512Mi–1Gi memory per node on the controller DaemonSet
+
+# supplychain:
+#   enabled: true
+#   brokerIngest:
+#     enabled: true
+#   sources:
+#     trivyOperator:
+#       enabled: true
+#   grype:
+#     enabled: false
+#   resources:
+#     requests:
+#       cpu: 10m
+#       memory: 48Mi
+#     limits:
+#       memory: 256Mi
+
+telemetry:
+  enabled: false

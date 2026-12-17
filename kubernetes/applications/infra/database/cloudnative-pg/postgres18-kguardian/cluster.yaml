@@ -1,0 +1,91 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/postgresql.cnpg.io/cluster_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: postgres18-kguardian
+  annotations:
+    cnpg.io/skipEmptyWalArchiveCheck: "enabled"
+spec:
+  instances: 2
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.6
+  primaryUpdateStrategy: unsupervised
+
+  # Tolerate brief pod-network blips before failing over
+  failoverDelay: 30
+  probes:
+    liveness:
+      isolationCheck:
+        enabled: true            # keep split-brain protection
+        connectionTimeout: 3000  # default: 1000ms
+        requestTimeout: 3000     # default: 1000ms
+
+  resources:
+    requests:
+      cpu: 50m
+      memory: 256Mi
+    limits:
+      memory: 512Mi
+
+  storage:
+    size: 10Gi
+    storageClass: longhorn-v2
+
+  enableSuperuserAccess: true
+  superuserSecret:
+    name: cloudnative-pg-superuser
+
+  postgresql:
+    parameters:
+      max_connections: "100"         # Safe for 1-2 broker replicas (77-109 peak)
+      shared_buffers: "256MB"        # 25% of the 1Gi limit
+      effective_cache_size: "768MB"  # 75% of the 1Gi limit
+      maintenance_work_mem: "64MB"   # Safe ceiling for VACUUM/index builds
+      work_mem: "4MB"                # Prevents memory spikes on large sorts
+
+  managed:
+    roles:
+      - name: kguardian
+        superuser: true
+        login: true
+        passwordSecret:
+          name: cloudnative-pg-user-kguardian
+
+  affinity:
+    enablePodAntiAffinity: true
+    topologyKey: kubernetes.io/hostname
+    podAntiAffinityType: preferred
+
+  monitoring:
+    enablePodMonitor: true
+
+  bootstrap:
+    initdb:
+      database: kguardian
+      owner: kguardian
+      secret:
+        name: cloudnative-pg-user-kguardian
+
+  # # ============================================================================
+  # # RESTORE FROM BACKUP (commented out - use instead of initdb above)
+  # # ============================================================================
+  # # To restore from backup:
+  # # 1. Comment out the 'initdb' block above
+  # # 2. Uncomment the 'recovery' block and 'externalClusters' below
+  # # 3. Optionally add recoveryTarget for point-in-time recovery
+  # # ============================================================================
+  # bootstrap:
+  #   recovery:
+  #     source: &previousCluster postgres18-kguardian
+  #     # Optional: Point-in-time recovery
+  #     # recoveryTarget:
+  #     #   targetTime: "2025-01-15 10:30:00"  # Restore to specific time
+  #     #   # OR use: targetLSN, targetXID, targetImmediate
+  #
+  # externalClusters:
+  #   - name: *previousCluster
+  #     plugin:
+  #       name: barman-cloud.cloudnative-pg.io
+  #       parameters:
+  #         barmanObjectName: cloudflare-s3-kguardian
+  #         serverName: *previousCluster
