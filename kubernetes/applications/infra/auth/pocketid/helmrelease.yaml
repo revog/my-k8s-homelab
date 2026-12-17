@@ -36,3 +36,20 @@ spec:
                   apiGroup: volsync.backube
                   kind: ReplicationDestination
                   name: pocketid-bootstrap
+          # official pocket-id@3.2.0 Helm chart explicitly blocks setting HA_ENABLED in env
+          - target:
+              kind: Deployment
+              name: pocketid
+            patch: |
+              apiVersion: apps/v1
+              kind: Deployment
+              metadata:
+                name: pocketid
+              spec:
+                template:
+                  spec:
+                    containers:
+                      - name: pocketid
+                        env:
+                          - name: HA_ENABLED
+                            value: "false"
