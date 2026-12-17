@@ -2,6 +2,7 @@ appUrl: https://auth.${CLUSTER_DOMAIN}
 
 env:
   ANALYTICS_DISABLED: "true"
+  DISMISS_SQLITE_STORAGE_WARNING: "I accept the risks"
   EMAIL_VERIFICATION: "required"
   FILE_BACKEND: shared-filesystem
   INTERNAL_APP_URL: "http://pocketid.infra-auth.svc.cluster.local:1411"

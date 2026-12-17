@@ -26,16 +26,14 @@ spec:
   postRenderers:
     - kustomize:
         patches:
+          # label pvc to do recovery if new
           - target:
               kind: PersistentVolumeClaim
               name: pocketid
             patch: |
               - op: add
-                path: /spec/dataSourceRef
-                value:
-                  apiGroup: volsync.backube
-                  kind: ReplicationDestination
-                  name: pocketid-bootstrap
+                path: /metadata/labels/volsync.backube~1restore
+                value: "true"
           # official pocket-id@3.2.0 Helm chart explicitly blocks setting HA_ENABLED in env
           - target:
               kind: Deployment
