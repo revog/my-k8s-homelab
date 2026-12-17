@@ -2,6 +2,8 @@ apiVersion: v1
 kind: Service
 metadata:
   name: homeassistant-coiot
+  annotations:
+    lbipam.cilium.io/ips: ${CLUSTER_LB_HA_COIOT}
 spec:
   type: LoadBalancer
   selector:
