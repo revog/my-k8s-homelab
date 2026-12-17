@@ -4,7 +4,7 @@ kind: Kustomization
 
 resources:
   - helmrelease.yaml
-  - httproute.yamls
+  - httproute.yaml
   - namespace.yaml
   - ocirepository.yaml
 
