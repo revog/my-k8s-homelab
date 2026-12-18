@@ -9,7 +9,7 @@ master:
 worker:
   initContainers:
     - name: detect-physical-memory
-      image: alpine/kubectl:1.37.4
+      image: alpine/kubectl:1.38.0
       env:
         - name: NODE_NAME
           valueFrom:
