@@ -1,9 +1,23 @@
 ---
+nodeCollector:                          # Node collector for Talos-specific checks
+  volumeMounts:
+    - name: etc-os-release
+      mountPath: /host/etc/os-release
+      readOnly: true
+  volumes:
+    - name: etc-os-release
+      hostPath:
+        path: /etc/os-release
+
 operator:
-  scanJobsConcurrentLimit: 2
+  scanJobsConcurrentLimit: 2            # Limit concurrent scans to avoid resource spikes
   scanJobsRetryDelay: 60s
-  # Enable built-in Trivy server so scan jobs share one local DB cache instead of every ephemeral job downloading the DB from GitHub
-  builtInTrivyServer: true
+  scanJobTimeout: "10m"                 # Give up on scan jobs after this duration
+  scanJobTTL: "30m"                     # Clean up completed scan jobs after this duration
+  builtInTrivyServer: true              # Enable built-in Trivy server so scan jobs share one local DB cache instead of every ephemeral job downloading the DB from GitHub
+  configAuditScannerEnabled: true       # Enable config audit scanning
+  rbacAssessmentScannerEnabled: true    # Enable RBAC assessment
+  infraAssessmentScannerEnabled: true   # Enable infra assessment
 
 resources:
   requests:
@@ -22,5 +36,13 @@ server:
       cpu: 500m
       memory: 1Gi
 
-trivy: 
-  ignoreUnfixed: false   # set to 'true' to filter out noise: only show CVEs that actually have a patch available
+trivy:
+  ignoreUnfixed: true                   # Only report vulnerabilities that have fixes available
+  resources:                            # Resource limits for scan jobs
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 1Gi
+  severity: "CRITICAL,HIGH,MEDIUM"      # Severity levels to include in reports
