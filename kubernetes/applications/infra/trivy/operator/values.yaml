@@ -1,0 +1,26 @@
+---
+operator:
+  scanJobsConcurrentLimit: 2
+  scanJobsRetryDelay: 60s
+  # Enable built-in Trivy server so scan jobs share one local DB cache instead of every ephemeral job downloading the DB from GitHub
+  builtInTrivyServer: true
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 100m
+    memory: 128Mi
+
+server:
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 1Gi
+
+trivy: 
+  ignoreUnfixed: false   # set to 'true' to filter out noise: only show CVEs that actually have a patch available
