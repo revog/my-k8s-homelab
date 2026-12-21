@@ -154,6 +154,6 @@ spec:
       name: sops-age
   postBuild:
     substitute:
-      DB: postgres18-ai
+      DB: postgres18-radar
       BARMAN_SCHEDULE: "0 15 3 * * *" # 6-field (sec min hour day mon weekday)
       BARMAN_RETENTION: "7d"
