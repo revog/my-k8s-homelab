@@ -1,0 +1,36 @@
+---
+controllers:
+  bield:
+    strategy: Recreate     # Bield uses an embedded SQLite database and Tailscale state; Recreate avoids PVC locking issues
+    containers:
+      app:
+        image:
+          repository: ghcr.io/manasseh-fikadu/bield
+          tag: v0.11.0
+          pullPolicy: IfNotPresent
+        env:
+          TS_AUTHKEY: <tbd>            # Optional: Pre-authenticate on first boot without clicking a login URL in logs
+          BIELD_ADMINS: <tbd>          # Required if using a tagged TS_AUTHKEY so Bield knows who the initial admin is
+          BIELD_HOSTNAME: bield        # Node name on your tailnet (accessible at https://bield.<your-tailnet>.ts.net)
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+
+defaultPodOptions:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: ${VOLSYNC_UID}
+    runAsGroup: ${VOLSYNC_GID}
+    fsGroup: ${VOLSYNC_GID}
+    fsGroupChangePolicy: OnRootMismatch
+
+persistence:
+  data:
+    type: persistentVolumeClaim
+    accessMode: ReadWriteOnce
+    storageClass: longhorn-v2
+    size: 2Gi
+    globalMounts:
+      - path: /data
