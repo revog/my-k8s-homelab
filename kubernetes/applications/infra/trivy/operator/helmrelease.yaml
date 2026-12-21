@@ -5,10 +5,20 @@ kind: HelmRelease
 metadata:
   name: &app trivy-operator
 spec:
-  interval: 1h
-  chartRef:
-    kind: OCIRepository
-    name: trivy-operator
+  interval: 30m
+  chart:
+    spec:
+      chart: *app
+      version: 0.39.0
+      sourceRef:
+        kind: HelmRepository
+        name: *app
+        namespace: infra-trivy
+  install:
+    crds: CreateReplace
+  upgrade:
+    crds: CreateReplace
   valuesFrom:
     - kind: ConfigMap
       name: trivy-operator-values
+      valuesKey: values.yaml
