@@ -10,9 +10,7 @@ controllers:
         env:
           BIELD_ADMINS: ${PRIVATE_EMAIL}  # Required if using a tagged TS_AUTHKEY so Bield knows who the initial admin is
           BIELD_HOSTNAME: bield           # Node name on your tailnet (accessible at https://bield.<your-tailnet>.ts.net)
-        envFrom:
-          - secretRef:
-              name: bield-secrets
+          # TS_AUTHKEY: tskey-auth-XXXX   # Used for initial tailnet join
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:

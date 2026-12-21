@@ -8,8 +8,8 @@ resources:
   - ocirepository.yaml
   - secret.age.enc.yaml
 
-# components:
-#  - ../../../components/volsync/local-nfs
+components:
+  - ../../../components/volsync/local-nfs
 
 configMapGenerator:
   - name: bield-values

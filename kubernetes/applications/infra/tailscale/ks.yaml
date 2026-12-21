@@ -51,9 +51,9 @@ spec:
   postBuild:
     substitute:
       APP: *app
-      # VOLSYNC_CLAIM: bield-data
-      # VOLSYNC_CAPACITY: 2Gi
-      # VOLSYNC_SCHEDULE: "45 1 * * *"
+      VOLSYNC_CLAIM: bield
+      VOLSYNC_CAPACITY: 2Gi
+      VOLSYNC_SCHEDULE: "5 5 * * *"
       VOLSYNC_UID: "568"
       VOLSYNC_GID: "568"
 
