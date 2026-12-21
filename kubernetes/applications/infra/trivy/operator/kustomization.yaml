@@ -11,5 +11,6 @@ configMapGenerator:
   - name: trivy-operator-values
     files:
       - values.yaml
-    options:
-      disableNameSuffixHash: true
+
+generatorOptions:
+  disableNameSuffixHash: true
