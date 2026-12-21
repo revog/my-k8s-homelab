@@ -30,4 +30,5 @@ resources:
   - reflector/ks.yaml
   - storage/ks.yaml
   - tailscale/ks.yaml
+  - trivy/ks.yaml
   - tuppr/ks.yaml
