@@ -6,7 +6,7 @@ controllers:
       app:
         image:
           repository: ghcr.io/manasseh-fikadu/bield
-          tag: v0.11.0
+          tag: 0.11.0
           pullPolicy: IfNotPresent
         env:
           TS_AUTHKEY: <tbd>            # Optional: Pre-authenticate on first boot without clicking a login URL in logs
