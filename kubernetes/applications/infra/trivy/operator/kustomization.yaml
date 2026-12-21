@@ -8,7 +8,7 @@ resources:
   - ocirepository.yaml
 
 configMapGenerator:
-  - name: trivy-values
+  - name: trivy-operator-values
     files:
       - values.yaml
     options:
