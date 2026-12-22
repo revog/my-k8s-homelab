@@ -64,12 +64,15 @@ This directory contains the Kubernetes manifests for the homelab's agentic autom
 
 ### Gateway & Inference Layer
 * **`agentgateway`**. Central AI proxy handling unified LLM routing, MCP server federation, observability, and CEL-based tool guardrails.
-* **`OpenRouter` *(External Backend)***. Cloud LLM router configured in `agentgateway` for frontier reasoning and coding models.
-* **`kubeai`**. Local Kubernetes-native model inference engine for self-hosted open-weight models.
+* **`LLM Backends`**
+  * **`OpenRouter` *(External Backend)***. Cloud LLM router configured in `agentgateway` for frontier reasoning and coding models.
+  * **`kubeai`**. Local Kubernetes-native model inference engine for self-hosted open-weight models.
+  * ...
 
 ### MCP (Model Context Protocol) Tool Servers
 * **`ha-mcp` (`ghcr.io/homeassistant-ai/ha-mcp`)**. Exposes full Home Assistant entity, dashboard (Lovelace), automation, and log inspection/editing tools over HTTP (`ha-mcp-web`).
 * **Additional MCPs *(e.g., `flux-mcp`, `kubectl-mcp`, `unifi-network-mcp`)***. Deployed in this namespace and auto-discovered by `agentgateway` via `ai.home.arpa/mcp: "true"` service labels.
+* ...
 
 ## Configuration Notes
 * **Secrets**. All API keys (OpenRouter) and long-lived tokens (Home Assistant) are encrypted in Git using **SOPS**.
