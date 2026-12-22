@@ -2,7 +2,7 @@
 controllers:
   home-assistant-mcp:
     annotations:
-      reloader.stakater.com/auto: 'true'
+      reloader.stakater.com/auto: "true"
     pod:
       automountServiceAccountToken: false
       securityContext:
@@ -22,7 +22,7 @@ controllers:
         - ha-mcp-web
         env:
           HA_MCP_DISABLE_SETTINGS_UI:
-            value: 'true'
+            value: true
           HOMEASSISTANT_TOKEN:
             valueFrom:
               secretKeyRef:
@@ -31,11 +31,11 @@ controllers:
           HOMEASSISTANT_URL:
             value: http://homeassistant.app-smarthome.svc.cluster.local
           MCP_PORT:
-            value: '8086'
+            value: "8086"
           MCP_SECRET_PATH:
             value: /mcp
           READ_ONLY_MODE:
-            value: 'false'
+            value: true
         resources:
           requests:
             cpu: 50m
