@@ -271,6 +271,8 @@ metadata:
   name: mcp-ha
   namespace: infra-flux
 spec:
+  dependsOn:
+    - name: kubeai
   interval: 1h
   path: ./kubernetes/applications/apps/ai/mcp-ha
   prune: true
