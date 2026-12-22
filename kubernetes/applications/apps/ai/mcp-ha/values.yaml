@@ -60,7 +60,11 @@ persistence:
     - path: /tmp
     
 service:
-  app:
+    app:
+    labels:
+      ai.home.arpa/mcp: "true"
+    annotations:
+      agentgateway.dev/mcp-target-name: home-assistant
     controller: home-assistant-mcp
     ports:
       http:
