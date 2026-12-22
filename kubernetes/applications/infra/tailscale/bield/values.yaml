@@ -13,6 +13,7 @@ controllers:
           # TS_AUTHKEY: tskey-auth-XXXX   # Used for initial tailnet join
         securityContext:
           allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
           capabilities:
             drop:
               - ALL
