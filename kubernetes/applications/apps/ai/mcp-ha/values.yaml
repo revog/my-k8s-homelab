@@ -1,0 +1,73 @@
+---
+controllers:
+  home-assistant-mcp:
+    annotations:
+      reloader.stakater.com/auto: "true"
+    pod:
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 999
+        fsGroupChangePolicy: OnRootMismatch
+        runAsGroup: 999
+        runAsNonRoot: true
+        runAsUser: 999
+        seccompProfile:
+          type: RuntimeDefault
+    containers:
+      mcp:
+        image:
+          repository: ghcr.io/homeassistant-ai/ha-mcp
+          tag: 9.5.0@sha256:ac52bdc92f4b4c88f5aff85f5e1660860823d3486147f82b6726ea9b9d06cbe6
+        args:
+        - ha-mcp-web
+        env:
+          HA_MCP_DISABLE_SETTINGS_UI:
+            value: true
+          HOMEASSISTANT_TOKEN:
+            valueFrom:
+              secretKeyRef:
+                name: home-assistant-mcp-secret
+                key: HOMEASSISTANT_TOKEN
+          HOMEASSISTANT_URL:
+            value: http://homeassistant.app-smarthome.svc.cluster.local
+          MCP_PORT:
+            value: "8086"
+          MCP_SECRET_PATH:
+            value: /mcp
+          READ_ONLY_MODE:
+            value: true
+        resources:
+          requests:
+            cpu: 50m
+            memory: 100Mi
+          limits:
+            memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+
+persistence:
+  state:
+    type: emptyDir
+    globalMounts:
+    - path: /home/mcpuser/.ha-mcp
+  tmp:
+    type: emptyDir
+    globalMounts:
+    - path: /tmp
+
+service:
+  app:
+    labels:
+      ai.home.arpa/mcp: "true"
+    annotations:
+      agentgateway.dev/mcp-target-name: home-assistant
+    controller: home-assistant-mcp
+    ports:
+      http:
+        port: 8086
+        targetPort: 8086
+        protocol: TCP

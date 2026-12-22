@@ -262,3 +262,21 @@ spec:
       VOLSYNC_CACHE_CAPACITY: 2Gi
       VOLSYNC_SCHEDULE: "10 1 * * *" # 1:10am
       # VOLSYNC_S3_SCHEDULE: "0 1 * * *" # 1:00am
+
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: mcp-ha
+  namespace: infra-flux
+spec:
+  dependsOn:
+    - name: kubeai
+  interval: 1h
+  path: ./kubernetes/applications/apps/ai/mcp-ha
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: homelab
+  targetNamespace: app-ai
