@@ -92,7 +92,7 @@ route:
         namespace: infra-tailscale
     rules:
       - backendRefs:
-          - name: ui-primary
+          - name: adguard-ui-primary
             port: *uiPort
   dns-secondary:
     hostnames:
@@ -105,7 +105,7 @@ route:
         namespace: infra-tailscale
     rules:
       - backendRefs:
-          - name: ui-secondary
+          - name: adguard-ui-secondary
             port: *uiPort
 
 service:
