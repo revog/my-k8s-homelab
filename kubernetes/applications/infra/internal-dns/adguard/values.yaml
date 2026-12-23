@@ -1,0 +1,161 @@
+---
+controllers:
+  adguard:
+    type: statefulset
+    replicas: 2
+    pod:
+      affinity:
+        podAntiAffinity:                                     # Ensure replicas land on different Kubernetes nodes
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app.kubernetes.io/instance: adguard
+                  app.kubernetes.io/controller: adguard
+              topologyKey: kubernetes.io/hostname
+    containers:
+      app:
+        image:
+          repository: adguard/adguardhome
+          tag: v0.107.55
+        ports:
+          - name: http
+            containerPort: &uiPort 3000
+          - name: dns-tcp
+            containerPort: 53
+            protocol: TCP
+          - name: dns-udp
+            containerPort: 53
+            protocol: UDP
+        probes:
+          liveness:
+            enabled: true
+            custom: true
+            spec:
+              tcpSocket:
+                port: 53
+          readiness:
+            enabled: true
+            custom: true
+            spec:
+              tcpSocket:
+                port: 53
+    statefulset:
+      volumeClaimTemplates:
+        - name: config
+          accessMode: ReadWriteOnce
+          size: 100Mi
+          storageClass: longhorn-v2
+          globalMounts:
+            - path: /opt/adguardhome/conf
+        - name: work
+          accessMode: ReadWriteOnce
+          size: 2Gi
+          storageClass: longhorn-v2
+          globalMounts:
+            - path: /opt/adguardhome/work
+
+  sync:                                                      # Syncs ExternalDNS rewrites and blocklists from adguard-0 -> adguard-1
+    type: deployment
+    replicas: 1
+    containers:
+      app:
+        image:
+          repository: ghcr.io/bakito/adguardhome-sync
+          tag: v0.10.3
+        env:
+          ORIGIN_URL: "http://adguard-0.adguard-headless:3000"
+          ORIGIN_USERNAME: "admin"
+          ORIGIN_PASSWORD:
+            valueFrom:
+              secretKeyRef:
+                name: adguard-credentials
+                key: password
+          REPLICA1_URL: "http://adguard-1.adguard-headless:3000"
+          REPLICA1_USERNAME: "admin"
+          REPLICA1_PASSWORD:
+            valueFrom:
+              secretKeyRef:
+                name: adguard-credentials
+                key: password
+          CRON: "*/5 * * * *"                                # Syncs every 5 minutes (also triggers on startup)
+          RUNONSTART: "true"
+
+route:
+  dns-primary:
+    hostnames:
+      - adguard.internal.${CLUSTER_DOMAIN}
+      - adguard.private.${CLUSTER_DOMAIN}
+    parentRefs:
+      - name: internal
+        namespace: infra-gateway
+      - name: private
+        namespace: infra-tailscale
+    rules:
+      - backendRefs:
+          - name: ui-primary
+            port: *uiPort
+  dns-secondary:
+    hostnames:
+      - adguard2.internal.${CLUSTER_DOMAIN}
+      - adguard2.private.${CLUSTER_DOMAIN}
+    parentRefs:
+      - name: internal
+        namespace: infra-gateway
+      - name: private
+        namespace: infra-tailscale
+    rules:
+      - backendRefs:
+          - name: ui-secondary
+            port: *uiPort
+
+service:
+  headless:                                                  # Headless service for StatefulSet DNS (adguard-0.adguard-headless)
+    controller: adguard
+    clusterIP: None
+    ports:
+      http:
+        port: 3000
+  dns-primary:                                               # Dedicated LAN IP for Replica 0 (Primary DNS)
+    controller: adguard
+    type: LoadBalancer
+    externalTrafficPolicy: Local                             # Preserves real client IPs in AdGuard logs
+    extraSelectorLabels:
+      statefulset.kubernetes.io/pod-name: adguard-0
+    annotations:
+      lbipam.cilium.io/ips: ${CLUSTER_LB_DNS1}
+    ports:
+      dns-tcp:
+        port: 53
+        protocol: TCP
+      dns-udp:
+        port: 53
+        protocol: UDP
+  dns-secondary:
+    controller: adguard                                      # Dedicated LAN IP for Replica 1 (Secondary DNS)
+    type: LoadBalancer
+    externalTrafficPolicy: Local                             # Preserves real client IPs in AdGuard logs
+    extraSelectorLabels:
+      statefulset.kubernetes.io/pod-name: adguard-1
+    annotations:
+      lbipam.cilium.io/ips: ${CLUSTER_LB_DNS2}
+    ports:
+      dns-tcp:
+        port: 53
+        protocol: TCP
+      dns-udp:
+        port: 53
+        protocol: UDP
+  ui-primary:
+    controller: adguard
+    extraSelectorLabels:
+      statefulset.kubernetes.io/pod-name: adguard-0         # Always edit primary UI
+    ports:
+      http:
+        port: *uiPort
+  ui-secondary:
+    controller: adguard
+    extraSelectorLabels:
+      statefulset.kubernetes.io/pod-name: adguard-1
+    ports:
+      http:
+        port: *uiPort
