@@ -13,6 +13,13 @@ spec:
         operator: In
         values: ["ui", "controller"]
   ingress:
+    # Allows Cilium Gateway (ingress) to reach kagent-controller after OIDC validation
+    - fromEntities:
+        - ingress
+      toPorts:
+        - ports:
+            - port: "8083"
+              protocol: TCP
     # Allow from oauth2-proxy (for UI)
     - fromEndpoints:
         - matchLabels:
