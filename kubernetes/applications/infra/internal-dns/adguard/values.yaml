@@ -16,7 +16,7 @@ controllers:
       app:
         image:
           repository: adguard/adguardhome
-          tag: v0.107.55
+          tag: v0.107.80
         ports:
           - name: http
             containerPort: &uiPort 3000
