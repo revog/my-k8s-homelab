@@ -20,4 +20,21 @@ spec:
     - kind: ConfigMap
       name: kagent-values
       valuesKey: values.yaml
-  
+  postRenderers:
+    - kustomize:
+        patches:
+          # Force HTTP/2 cleartext (h2c) on port 8083 so Cilium Gateway preserves gRPC trailers
+          # when translating browser grpc-web requests to native gRPC for kagent-controller.
+          - target:
+              version: v1
+              kind: Service
+              name: kagent-controller
+            patch: |
+              apiVersion: v1
+              kind: Service
+              metadata:
+                name: kagent-controller
+              spec:
+                ports:
+                  - port: 8083
+                    appProtocol: kubernetes.io/h2c
