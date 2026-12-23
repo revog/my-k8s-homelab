@@ -14,6 +14,40 @@ spec:
     - kagent.internal.${CLUSTER_DOMAIN}
     - kagent.private.${CLUSTER_DOMAIN}
   rules:
-    - backendRefs:
-        - name: kagent-oauth2-proxy # Setzt voraus, dass dein Helm-Release 'kagent' heißt
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api
+        - path:
+            type: PathPrefix
+            value: /a2a
+      filters:
+        - type: ExternalAuth
+          externalAuth:
+            protocol: HTTP
+            backendRef:
+              name: kagent-oauth2-proxy
+              port: 4180
+            http:
+              allowedHeaders:
+                - Cookie
+                - X-Forwarded-Proto
+                - X-Forwarded-Host
+                - X-Forwarded-Uri
+              allowedResponseHeaders:
+                - Authorization
+      timeouts:
+        request: "0s"
+        backendRequest: "0s"
+      backendRefs:
+        - name: kagent-controller
+          port: 8083
+
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: kagent-oauth2-proxy
           port: 4180
+
