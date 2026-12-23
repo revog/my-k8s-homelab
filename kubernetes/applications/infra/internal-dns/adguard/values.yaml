@@ -63,14 +63,14 @@ controllers:
           repository: ghcr.io/bakito/adguardhome-sync
           tag: v0.10.3
         env:
-          ORIGIN_URL: "http://adguard-0.adguard-headless:3000"
+          ORIGIN_URL: "http://adguard-ui-primary:3000"
           ORIGIN_USERNAME: "admin"
           ORIGIN_PASSWORD:
             valueFrom:
               secretKeyRef:
                 name: adguard-credentials
                 key: password
-          REPLICA1_URL: "http://adguard-1.adguard-headless:3000"
+          REPLICA1_URL: "http://adguard-ui-secondary:3000"
           REPLICA1_USERNAME: "admin"
           REPLICA1_PASSWORD:
             valueFrom:
@@ -109,12 +109,6 @@ route:
             port: *uiPort
 
 service:
-  headless:                                                  # Headless service for StatefulSet DNS (adguard-0.adguard-headless)
-    controller: adguard
-    clusterIP: None
-    ports:
-      http:
-        port: 3000
   dns-primary:                                               # Dedicated LAN IP for Replica 0 (Primary DNS)
     controller: adguard
     type: LoadBalancer
