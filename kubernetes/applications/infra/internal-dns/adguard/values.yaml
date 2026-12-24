@@ -61,7 +61,7 @@ controllers:
       app:
         image:
           repository: ghcr.io/bakito/adguardhome-sync
-          tag: v0.10.3
+          tag: v0.10.4
         env:
           ORIGIN_URL: "http://adguard-ui-primary:3000"
           ORIGIN_USERNAME: "admin"
