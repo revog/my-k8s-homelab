@@ -128,6 +128,14 @@ machine-learning:
       enabled: false
 
 persistence:
+  cache:
+    enabled: true
+    type: emptyDir
+    sizeLimit: 2Gi
+    advancedMounts:
+      main:
+        main:
+          - path: /cache
   tmp:
     type: emptyDir
     globalMounts:
