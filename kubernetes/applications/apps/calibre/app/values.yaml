@@ -5,7 +5,7 @@ controllers:
       calibre:
         image:
           repository: ghcr.io/new-usemame/calibre-web-nextgen
-          tag: v4.1.96@sha256:140060f8da6a53c3919ba615696ee77eb1fe42de556cef8e6e96189e1abe1602
+          tag: v4.1.97@sha256:200bf9807eb83e11df461aecf84664909908f38ee5b1c4180b23e33bb29b08b0
         env:
           TZ: ${CLUSTER_TIMEZONE}
           PUID: ${VOLSYNC_UID}
