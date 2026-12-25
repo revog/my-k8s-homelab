@@ -39,6 +39,19 @@ controllers:
             spec:
               tcpSocket:
                 port: 53
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop: ["ALL"]
+            add: ["NET_BIND_SERVICE"]
+        resources:
+          requests:
+            cpu: 50m
+            memory: 128Mi
+          limits:
+            memory: 512Mi # No CPU limit to avoid throttling during blocklist updates
+
     statefulset:
       volumeClaimTemplates:
         - name: config
@@ -53,7 +66,6 @@ controllers:
           storageClass: longhorn-v2
           globalMounts:
             - path: /opt/adguardhome/work
-
   sync:                                                      # Syncs ExternalDNS rewrites and blocklists from adguard-0 -> adguard-1
     type: deployment
     replicas: 1
@@ -79,6 +91,20 @@ controllers:
                 key: password
           CRON: "*/5 * * * *"                                # Syncs every 5 minutes (also triggers on startup)
           RUNONSTART: "true"
+        resources:
+          requests:
+            cpu: 10m
+            memory: 32Mi
+          limits:
+            memory: 128Mi
+defaultPodOptions:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 65532
+    runAsGroup: 65532
+    fsGroup: 65532
+    fsGroupChangePolicy: OnRootMismatch
+    seccompProfile: { type: RuntimeDefault }
 
 route:
   dns-primary:
