@@ -69,6 +69,15 @@ controllers:
   sync:                                                      # Syncs ExternalDNS rewrites and blocklists from adguard-0 -> adguard-1
     type: deployment
     replicas: 1
+    initContainers:
+      wait-for-replicas:
+        image:
+          repository: busybox
+          tag: 1.37
+        command:
+          - sh
+          - -c
+          - until nc -z adguard-ui-primary 3000 && nc -z adguard-ui-secondary 3000; do echo "Waiting for AdGuard replicas..."; sleep 3; done
     containers:
       app:
         image:
