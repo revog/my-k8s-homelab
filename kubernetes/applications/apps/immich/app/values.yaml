@@ -12,7 +12,7 @@ controllers:
       main:
         image:
           repository: ghcr.io/immich-app/immich-server
-          tag: v3.4.3@sha256:28d427a66d98fd2812211fb596639eab213d3450472b458601cf8de8d2e81440
+          tag: v4.0.1@sha256:f77527b0defb6cb2a031913d654664096258383d80888cae77c15661b9593907
         env:
           DB_DATABASE_NAME:
             valueFrom:
@@ -97,7 +97,7 @@ machine-learning:
         main:
           image:
             repository: ghcr.io/immich-app/immich-machine-learning
-            tag: v3.4.3-openvino
+            tag: v4.0.1-openvino
           env:
             TRANSFORMERS_CACHE: /cache
             TZ: ${CLUSTER_TIMEZONE}
@@ -128,6 +128,14 @@ machine-learning:
       enabled: false
 
 persistence:
+  cache:
+    enabled: true
+    type: emptyDir
+    sizeLimit: 2Gi
+    advancedMounts:
+      main:
+        main:
+          - path: /cache
   tmp:
     type: emptyDir
     globalMounts:
