@@ -14,6 +14,7 @@ defaultSettings:
   disableRevisionCounter: true
   nodeDownPodDeletionPolicy: delete-both-statefulset-and-deployment-pod
   nodeDrainPolicy: always-allow
+  orphanResourceAutoDeletion: "replica-data"
   replicaAutoBalance: "best-effort"   # Automatically redistributes replicas evenly across nodes when a broken node recovers
   replicaReplenishmentWaitInterval: "900"
   replicaSoftAntiAffinity: true
