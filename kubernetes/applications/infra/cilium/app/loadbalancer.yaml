@@ -20,3 +20,5 @@ spec:
   blocks:
     - start: ${CLUSTER_LB_POOL_START}
       stop: ${CLUSTER_LB_POOL_END}
+    - cidr: ${CLUSTER_LB_DNS1}/32
+    - cidr: ${CLUSTER_LB_DNS2}/32
