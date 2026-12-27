@@ -6,7 +6,7 @@ controllers:
       app:
         image:
           repository: ghcr.io/manasseh-fikadu/bield
-          tag: 0.12.2
+          tag: 0.13.0
         env:
           BIELD_ADMINS: ${PRIVATE_EMAIL}  # Required if using a tagged TS_AUTHKEY so Bield knows who the initial admin is
           BIELD_HOSTNAME: bield           # Node name on your tailnet (accessible at https://bield.<your-tailnet>.ts.net)
