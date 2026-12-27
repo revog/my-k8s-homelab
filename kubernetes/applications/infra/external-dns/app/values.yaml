@@ -12,6 +12,9 @@ env:
         key: CLOUDFLARE_API_TOKEN
         name: external-dns-cloudflare
 
+excludeDomains:
+  - "internal.${CLUSTER_DOMAIN}"
+
 extraArgs:
   #- --cloudflare-proxied  # Enables per-route overriding to "Orange Cloud" (for public tier)
   - --crd-source-apiversion=externaldns.k8s.io/v1alpha1
