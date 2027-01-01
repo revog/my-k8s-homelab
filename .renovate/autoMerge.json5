@@ -66,6 +66,15 @@
       ignoreTests: true,
       rebaseWhen: "auto",
     },
+    {
+      description: "Auto-merge patch updates for pre-commit hooks",
+      matchManagers: ["pre-commit"],
+      matchUpdateTypes: ["minor", "patch", "digest"],
+      groupName: "pre-commit hooks",
+      automerge: true,
+      automergeType: "pr",
+      ignoreTests: false,
+    },
 
     // Avoid Auto-Merge
     {
